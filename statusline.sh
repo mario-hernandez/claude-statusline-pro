@@ -1,21 +1,21 @@
 #!/bin/bash
 #
-# claude-code-hud — a heads-up display statusline for Claude Code
+# claude-statusline-pro — a pro statusline for Claude Code
 #
 # Renders, in order:
 #   ◉ active account email   — live-updates on /login (read from ~/.claude.json)
 #   quota 5h% · 7d%          — Pro/Max subscription rate limits (green/yellow/red)
 #   conversation title       — set via /rename (from transcript)
-#   cwd                      — abbreviated if under $HUD_DIR_PREFIX
+#   cwd                      — abbreviated if under $STATUSLINE_DIR_PREFIX
 #   git branch + dirty       — cached 5s; shows +staged ~modified ?untracked
 #   model name               — Opus / Sonnet / Haiku / ...
 #   context progress bar     — tokens used vs. context window
 #   $cost · session time     — dim, only when present
 #
 # Optional env vars:
-#   HUD_DIR_PREFIX   — directory path under which cwd gets abbreviated (default: /Desarrollo/)
+#   STATUSLINE_DIR_PREFIX   — directory path under which cwd gets abbreviated (default: /Desarrollo/)
 #
-# Source: https://github.com/mario-hernandez/claude-code-hud
+# Source: https://github.com/mario-hernandez/claude-statusline-pro
 # License: MIT
 
 set -u
@@ -39,7 +39,7 @@ eval "$(echo "$input" | jq -r '
   @sh "quota_7d=\(.rate_limits.seven_day.used_percentage // -1)"
 ')"
 
-HUD_DIR_PREFIX="${HUD_DIR_PREFIX:-/Desarrollo/}"
+STATUSLINE_DIR_PREFIX="${STATUSLINE_DIR_PREFIX:-/Desarrollo/}"
 
 # Conversation title (custom-title entry left by /rename in the transcript)
 conversation_name=""
@@ -86,7 +86,7 @@ git_branch=""
 git_dirty=""
 if [ -d "$cwd/.git" ] || git -C "$cwd" rev-parse --git-dir &>/dev/null; then
     cache_key=$(echo "$cwd" | md5 -q 2>/dev/null || echo "$cwd" | md5sum | cut -d' ' -f1)
-    cache_file="/tmp/.claude-hud-git-${cache_key}"
+    cache_file="/tmp/.claude-statusline-git-${cache_key}"
     cache_age=999
     if [ -f "$cache_file" ]; then
         cache_age=$(( $(date +%s) - $(stat -f %m "$cache_file" 2>/dev/null || stat -c %Y "$cache_file" 2>/dev/null) ))
@@ -168,8 +168,8 @@ if [ -n "$conversation_name" ]; then
     status_parts+=("$(printf '\033[1m%s\033[0m' "$conversation_name")")
 fi
 
-if [[ "$cwd" == *"$HUD_DIR_PREFIX"* ]]; then
-    dir_name=$(echo "$cwd" | sed "s|.*${HUD_DIR_PREFIX}||")
+if [[ "$cwd" == *"$STATUSLINE_DIR_PREFIX"* ]]; then
+    dir_name=$(echo "$cwd" | sed "s|.*${STATUSLINE_DIR_PREFIX}||")
 else
     dir_name=$(basename "$cwd")
 fi

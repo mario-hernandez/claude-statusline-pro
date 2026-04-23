@@ -1,8 +1,8 @@
-# claude-code-hud
+# claude-statusline-pro
 
-> A heads-up display for [Claude Code](https://claude.com/claude-code) — tells you, at a glance, **which account is active**, **how much of your quota is left**, and everything else that matters, live on every turn.
+> A pro statusline for [Claude Code](https://claude.com/claude-code) — tells you, at a glance, **which account is active**, **how much of your quota is left**, and everything else that matters, live on every turn.
 
-![claude-code-hud hero](assets/hero.png)
+![claude-statusline-pro hero](assets/hero.png)
 
 <p align="center">
   <img alt="shell" src="https://img.shields.io/badge/shell-bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white">
@@ -48,8 +48,8 @@ Everything is sourced from the JSON Claude Code pipes in — **no extra API call
 **Requirements:** `bash`, `jq`, `awk`, `git`. macOS and Linux are supported.
 
 ```bash
-git clone https://github.com/mario-hernandez/claude-code-hud.git ~/claude-code-hud
-bash ~/claude-code-hud/install.sh
+git clone https://github.com/mario-hernandez/claude-statusline-pro.git ~/claude-statusline-pro
+bash ~/claude-statusline-pro/install.sh
 ```
 
 The installer copies `statusline.sh` into `~/.claude/`, backs up any existing `settings.json`, and adds the statusLine entry. Restart Claude Code and you're done.
@@ -62,12 +62,12 @@ The only knob is an optional env var:
 
 | Variable | Default | Effect |
 |---|---|---|
-| `HUD_DIR_PREFIX` | `/Desarrollo/` | When `$cwd` contains this string, the path is shown relative to it. Set it to your own projects root, e.g. `/dev/`, `/src/`, `/workspace/`. |
+| `STATUSLINE_DIR_PREFIX` | `/Desarrollo/` | When `$cwd` contains this string, the path is shown relative to it. Set it to your own projects root, e.g. `/dev/`, `/src/`, `/workspace/`. |
 
 Set it in your shell profile:
 
 ```bash
-export HUD_DIR_PREFIX=/src/
+export STATUSLINE_DIR_PREFIX=/src/
 ```
 
 ## Colour thresholds

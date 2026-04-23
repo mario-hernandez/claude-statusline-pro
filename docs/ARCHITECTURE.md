@@ -137,7 +137,7 @@ awk is invoked as a subprocess with a C locale, so its printf uses POSIX decimal
 
 `git status` + `git diff --numstat` + `git ls-files --others` = three process spawns and multiple filesystem walks. On every turn that'd be noticeable.
 
-We cache the result in `/tmp/.claude-hud-git-<md5(cwd)>` with a 5-second TTL. The cache key is an md5 of `$cwd` so multiple projects don't stomp on each other. After 5 seconds the next render re-fetches and rewrites the file.
+We cache the result in `/tmp/.claude-statusline-git-<md5(cwd)>` with a 5-second TTL. The cache key is an md5 of `$cwd` so multiple projects don't stomp on each other. After 5 seconds the next render re-fetches and rewrites the file.
 
 ## Conversation title
 
@@ -154,7 +154,7 @@ We grep the transcript (found via `transcript_path` in stdin JSON) for that line
 Conscious omissions, to keep the render fast and the line short:
 
 - **Network calls of any kind.** If it's not already on stdin or in `~/.claude.json`, we don't fetch it.
-- **Weather / unread email / pomodoro / etc.** This is a Claude Code HUD, not a tmux tab.
+- **Weather / unread email / pomodoro / etc.** This is a Claude Code statusline, not a tmux tab.
 - **Subscription type (Pro / Max / Team).** Not in the stdin JSON, and not worth a `~/.claude.json` read on every render. Add `.oauthAccount.billingType` if you want it.
 - **Model context *budget* vs. window.** Claude Code 4.6 onward has a separate "budget" concept; we render the raw window because the budget field isn't in the stdin JSON in all versions.
 

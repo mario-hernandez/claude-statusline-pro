@@ -4,3 +4,6 @@
 *.swp
 .idea/
 .vscode/
+
+# Local conversation pointer (personal convention, not meant for the repo)
+ULTIMACONVERSACION.md

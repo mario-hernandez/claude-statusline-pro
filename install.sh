@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# claude-code-hud installer
+# claude-statusline-pro installer
 # Copies statusline.sh to ~/.claude/ and wires it into settings.json.
 # Idempotent: re-running is safe.
 
@@ -42,8 +42,8 @@ jq '.statusLine = {type: "command", command: "bash ~/.claude/statusline.sh"}' "$
 echo "✓ updated statusLine in $SETTINGS"
 
 echo ""
-echo "Done. Restart Claude Code to see the HUD."
+echo "Done. Restart Claude Code to see the statusline."
 echo ""
 echo "Optional: set a custom directory prefix in your shell profile,"
-echo "  export HUD_DIR_PREFIX=/src/"
+echo "  export STATUSLINE_DIR_PREFIX=/src/"
 echo "  (default: /Desarrollo/ — originally author's projects root)"
