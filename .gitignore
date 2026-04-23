@@ -1,0 +1,6 @@
+.DS_Store
+*.bak
+*.bak.*
+*.swp
+.idea/
+.vscode/
