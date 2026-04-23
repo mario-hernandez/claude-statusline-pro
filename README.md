@@ -2,7 +2,7 @@
 
 > A pro statusline for [Claude Code](https://claude.com/claude-code) — tells you, at a glance, **which account is active**, **how much of your quota is left**, and everything else that matters, live on every turn.
 
-![claude-statusline-pro hero](assets/hero.png)
+![claude-statusline-pro hero](assets/hero.jpg)
 
 <p align="center">
   <img alt="shell" src="https://img.shields.io/badge/shell-bash-4EAA25?style=flat-square&logo=gnu-bash&logoColor=white">
